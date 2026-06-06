@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZETA | SYSTEM CORRUPTION DETECTED</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mono': ['Share Tech Mono', 'monospace'],
+                        'pixel': ['VT323', 'monospace'],
+                    },
+                    colors: {
+                        'void-black': '#050206',
+                        'corrupted-purple': '#2e0854',
+                        'nether-purple': '#7a1fa2',
+                        'redstone-red': '#ff1744',
+                        'obsidian-gray': '#120f17',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050206;
+            color: #ece5f0;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        /* Glitch Text Effect */
+        .glitch-text {
+            position: relative;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+        .glitch-text::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            text-shadow: -2px 0 #ff1744;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            text-shadow: -2px 0 #7a1fa2;
+            clip: rect(85px, 450px, 140px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            10% { clip: rect(112px, 9999px, 76px, 0); }
+            20% { clip: rect(85px, 9999px, 5px, 0); }
+            30% { clip: rect(27px, 9999px, 115px, 0); }
+            40% { clip: rect(73px, 9999px, 29px, 0); }
+            50% { clip: rect(118px, 9999px, 142px, 0); }
+            60% { clip: rect(9px, 9999px, 43px, 0); }
+            70% { clip: rect(54px, 9999px, 102px, 0); }
+            80% { clip: rect(111px, 9999px, 64px, 0); }
+            90% { clip: rect(18px, 9999px, 122px, 0); }
+            100% { clip: rect(138px, 9999px, 13px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(76px, 9999px, 116px, 0); }
+            11% { clip: rect(23px, 9999px, 90px, 0); }
+            22% { clip: rect(122px, 9999px, 34px, 0); }
+            33% { clip: rect(5px, 9999px, 60px, 0); }
+            44% { clip: rect(95px, 9999px, 12px, 0); }
+            55% { clip: rect(140px, 9999px, 105px, 0); }
+            66% { clip: rect(41px, 9999px, 79px, 0); }
+            77% { clip: rect(114px, 9999px, 138px, 0); }
+            88% { clip: rect(14px, 9999px, 48px, 0); }
+            99% { clip: rect(69px, 9999px, 110px, 0); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(3deg); }
+            10% { transform: skew(-1deg); }
+            20% { transform: skew(5deg); }
+            30% { transform: skew(-4deg); }
+            40% { transform: skew(2deg); }
+            50% { transform: skew(-3deg); }
+            60% { transform: skew(1deg); }
+            70% { transform: skew(0deg); }
+            80% { transform: skew(-2deg); }
+            90% { transform: skew(4deg); }
+            100% { transform: skew(-1deg); }
+        }
+
+        /* 3D Rotating Cube Container */
+        .cube-wrapper {
+            perspective: 1000px;
+        }
+
+        .cube {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 20s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border: 2px solid #7a1fa2;
+            background: rgba(18, 15, 23, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: inset 0 0 30px rgba(122, 31, 162, 0.4);
+        }
+
+        /* Atur posisi sisi kubus */
+        .face-front  { transform: rotateY(0deg) translateZ(80px); }
+        .face-back   { transform: rotateY(180deg) translateZ(80px); }
+        .face-left   { transform: rotateY(-90deg) translateZ(80px); }
+        .face-right  { transform: rotateY(90deg) translateZ(80px); }
+        .face-top    { transform: rotateX(90deg) translateZ(80px); }
+        .face-bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+        @keyframes rotateCube {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* Malware Warning Window style */
+        .malware-window {
+            background-color: #120f17;
+            border: 2px solid #ff1744;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.15), inset 0 0 15px rgba(255, 23, 68, 0.1);
+        }
+
+        .malware-window-header {
+            background: linear-gradient(90deg, #ff1744, #7a1fa2);
+            color: #ffffff;
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .button-glitch {
+            background-color: #ff1744;
+            color: #ffffff;
+            border: 1px solid #ff1744;
+            box-shadow: 0 0 10px rgba(255, 23, 68, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .button-glitch:hover {
+            background-color: transparent;
+            color: #ff1744;
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.7);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050206;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff1744;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="selection:bg-redstone-red selection:text-white">
+
+    <!-- Redstone Matrix Background Canvas -->
+    <canvas id="redstone-canvas" class="fixed inset-0 w-full h-full -z-20 pointer-events-none opacity-50"></canvas>
+
+    <!-- Scanline scan effect overlay -->
+    <div class="fixed inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.4)_50%)] bg-[size:100%_6px] -z-10 pointer-events-none opacity-30"></div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed w-full z-50 top-0 border-b border-redstone-red/20 bg-void-black/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand logo with warning vibe -->
+                <a href="#home" class="flex items-center gap-2 group" onmouseenter="audioEngine.playHover()" onclick="audioEngine.playSuccess()">
+                    <i class="fa-solid fa-triangle-exclamation text-redstone-red text-xl animate-pulse"></i>
+                    <span class="text-white text-2xl font-bold font-pixel tracking-widest uppercase">
+                        ZETA<span class="text-redstone-red">.cc</span>
+                    </span>
+                </a>
+
+                <!-- Nav Menu Links -->
+                <div class="hidden md:flex items-center space-x-10 text-sm">
+                    <a href="#home" class="text-neutral-400 hover:text-redstone-red tracking-wider transition-colors" onmouseenter="audioEngine.playHover()">[HOME]</a>
+                    <a href="#arsenal" class="text-neutral-400 hover:text-redstone-red tracking-wider transition-colors" onmouseenter="audioEngine.playHover()">[CATALOGUE]</a>
+                    <a href="#blueprints" class="text-neutral-400 hover:text-redstone-red tracking-wider transition-colors" onmouseenter="audioEngine.playHover()">[SPEC]</a>
+                    <a href="#telemetry" class="text-neutral-400 hover:text-redstone-red tracking-wider transition-colors" onmouseenter="audioEngine.playHover()">[TELEMETRY]</a>
+                </div>
+
+                <!-- Call to action button -->
+                <div class="hidden md:block">
+                    <a href="https://discord.gg/2zsgmnzs" target="_blank" class="px-5 py-2.5 text-xs font-bold tracking-wider uppercase border border-redstone-red text-redstone-red hover:bg-redstone-red hover:text-white transition-all duration-300" onmouseenter="audioEngine.playHover()" onclick="audioEngine.playSuccess()">
+                        SECURE_CONTACT
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-36 pb-20 min-h-screen flex items-center overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Text warning presentation -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 border border-redstone-red/40 bg-redstone-red/10 text-redstone-red text-xs font-bold tracking-widest uppercase mb-6">
+                        <i class="fa-solid fa-radiation text-sm animate-spin"></i> SYSTEM_OVERRIDE_ACTIVE
+                    </div>
+
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold font-pixel text-white tracking-wider mb-6 uppercase leading-none">
+                        BREACH THE CHUNKS.
+                        <br>
+                        <span class="glitch-text text-redstone-red" data-text="CORRUPT THE LIMITS.">CORRUPT THE LIMITS.</span>
+                    </h1>
+
+                    <p class="text-neutral-400 text-base leading-relaxed max-w-xl mb-10 font-mono">
+                        Selamat datang di instrumen dominasi Minecraft tingkat lanjut. Konsep terintegrasi yang menyatukan fungsionalitas <span class="text-white font-bold">VEIL Client (GUI Mod)</span> & visual mekanik eksternal <span class="text-white font-bold">ZERO AI Assist</span> dalam satu ekosistem tanpa terbaca oleh sistem audit kernel.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 font-pixel text-lg">
+                        <a href="#arsenal" class="button-glitch px-8 py-3.5 uppercase tracking-widest text-center" onmouseenter="audioEngine.playHover()" onclick="audioEngine.playSuccess()">
+                            MUAT SENJATA DIGITAL
+                        </a>
+                        <a href="#blueprints" class="border border-neutral-600 text-neutral-400 hover:border-white hover:text-white px-8 py-3.5 uppercase tracking-widest text-center transition-colors" onmouseenter="audioEngine.playHover()">
+                            SKEMA CHUNK SYSTEM
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3D Crying Obsidian Block Visualizer -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="malware-window p-8 rounded-none w-full max-w-sm border-2">
+                        <div class="malware-window-header px-4 py-1.5 flex justify-between items-center mb-6">
+                            <span>VISUALIZER_PORTAL</span>
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                        <div class="h-60 flex items-center justify-center relative cube-wrapper">
+                            <!-- 3D CSS Cube -->
+                            <div class="cube">
+                                <div class="cube-face face-front font-pixel text-redstone-red">ZETA</div>
+                                <div class="cube-face face-back font-pixel text-nether-purple">VEIL</div>
+                                <div class="cube-face face-left font-pixel text-white">0.01ms</div>
+                                <div class="cube-face face-right font-pixel text-redstone-red">ZERO</div>
+                                <div class="cube-face face-top font-pixel text-nether-purple">PORTAL</div>
+                                <div class="cube-face face-bottom font-pixel text-white">ACTIVE</div>
+                            </div>
+                        </div>
+                        <div class="text-center font-mono text-[11px] text-redstone-red/80 tracking-widest uppercase mt-4">
+                            CRYING_OBSIDIAN_CORE: ONLINE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="arsenal" class="py-24 bg-obsidian-gray/50 border-t border-b border-redstone-red/10 relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-pixel text-white tracking-widest uppercase mb-3">
+                    ARSENAL <span class="text-redstone-red">PROSESOR</span>
+                </h2>
+                <p class="text-neutral-500 text-sm tracking-wider uppercase font-mono">Modul manipulasi data dan optimasi mekanis visual.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1: Minecraft GUI -->
+                <div class="malware-window p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="malware-window-header px-3 py-1 flex justify-between items-center mb-6">
+                            <span>VEIL.exe</span>
+                            <i class="fa-solid fa-ghost"></i>
+                        </div>
+                        <h3 class="text-2xl font-pixel text-white tracking-wider mb-4">VEIL.exe (MINECRAFT GUI)</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-8 font-mono">In-game interface modular yang disempurnakan khusus Minecraft. Menyediakan fitur navigasi presisi tinggi, modul visual rendering canggih, dan bypass fungsional tanpa penurunan FPS.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-end justify-between mb-6">
+                            <div>
+                                <span class="text-xs text-neutral-600 line-through block font-mono">RP 150.000</span>
+                                <span class="text-3xl font-pixel text-white tracking-wide">RP 75.000</span>
+                            </div>
+                            <span class="text-[10px] text-redstone-red font-mono bg-redstone-red/10 px-2 py-1 border border-redstone-red/20">v4.0.0</span>
+                        </div>
+                        <button onclick="openModal('VEIL.exe', '75.000')" class="w-full bg-redstone-red text-white py-3 font-pixel text-lg tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-200" onmouseenter="audioEngine.playHover()">
+                            AKUISISI MODULE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: AI Aim Assist -->
+                <div class="malware-window p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="malware-window-header px-3 py-1 flex justify-between items-center mb-6">
+                            <span>ZERO.exe</span>
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+                        <h3 class="text-2xl font-pixel text-white tracking-wider mb-4">ZERO.exe (AI ASSIST)</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-8 font-mono">Sistem asisten visual bertenaga kecerdasan buatan berbasis pemrosesan gambar komputer murni. Beroperasi secara otonom dari luar direktori game utama tanpa intervensi memori kernel.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-end justify-between mb-6">
+                            <div>
+                                <span class="text-xs text-neutral-600 line-through block font-mono">RP 250.000</span>
+                                <span class="text-3xl font-pixel text-white tracking-wide">RP 125.000</span>
+                            </div>
+                            <span class="text-[10px] text-nether-purple font-mono bg-nether-purple/10 px-2 py-1 border border-nether-purple/20">v1.5.0</span>
+                        </div>
+                        <button onclick="openModal('ZERO.exe', '125.000')" class="w-full bg-redstone-red text-white py-3 font-pixel text-lg tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-200" onmouseenter="audioEngine.playHover()">
+                            AKUISISI MODULE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Bundle Pack -->
+                <div class="malware-window p-8 flex flex-col justify-between group md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="malware-window-header px-3 py-1 flex justify-between items-center mb-6">
+                            <span>OMNI.exe</span>
+                            <i class="fa-solid fa-skull"></i>
+                        </div>
+                        <h3 class="text-2xl font-pixel text-white tracking-wider mb-4">OMNI.exe (AIO PACK)</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-8 font-mono">Paket kompilasi komplit yang menggabungkan seluruh fungsionalitas visual Minecraft VEIL.exe dan asisten visual ZERO.exe ke dalam satu lisensi tunggal yang terintegrasi.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-end justify-between mb-6">
+                            <div>
+                                <span class="text-xs text-neutral-600 line-through block font-mono">RP 390.000</span>
+                                <span class="text-3xl font-pixel text-white tracking-wide">RP 195.000</span>
+                            </div>
+                            <span class="text-[10px] text-white font-mono bg-white/10 px-2 py-1 border border-white/20">ALL-IN-ONE</span>
+                        </div>
+                        <button onclick="openModal('OMNI.exe', '195.000')" class="w-full bg-gradient-to-r from-redstone-red to-nether-purple text-white py-3 font-pixel text-lg tracking-widest uppercase hover:from-white hover:to-white hover:text-black transition-all duration-200" onmouseenter="audioEngine.playHover()">
+                            AKUISISI MODULE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blueprints Concept Section -->
+    <section id="blueprints" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Deskripsi Kiri -->
+                <div class="lg:col-span-5">
+                    <h2 class="text-4xl font-pixel text-white tracking-widest mb-6">
+                        SKEMATIK CHUNK_SYSTEM
+                    </h2>
+                    <p class="text-neutral-400 leading-relaxed mb-8 font-mono text-sm">
+                        Visualisasi fungsionalitas program kami disajikan secara interaktif melalui simulasi rancang blueprint mekanis. Pilih dokumen sistem di bawah untuk mengubah visualisasi skema program secara real-time.
+                    </p>
+
+                    <div class="space-y-4 font-mono">
+                        <button onclick="switchBlueprint('veil')" id="btn-bp-veil" class="w-full text-left p-4 border border-redstone-red bg-redstone-red/10 transition-all flex items-center justify-between" onmouseenter="audioEngine.playHover()">
+                            <span class="font-bold text-white text-sm tracking-wide">VEIL_CLIENT INTERNALS</span>
+                            <i class="fa-solid fa-chevron-right text-redstone-red text-xs animate-ping"></i>
+                        </button>
+                        <button onclick="switchBlueprint('zero')" id="btn-bp-zero" class="w-full text-left p-4 border border-neutral-800 bg-transparent transition-all flex items-center justify-between" onmouseenter="audioEngine.playHover()">
+                            <span class="font-bold text-neutral-500 text-sm tracking-wide">ZERO_AIM ARCHITECTURE</span>
+                            <i class="fa-solid fa-chevron-right text-neutral-700 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visualizer Blueprint Sisi Kanan -->
+                <div class="lg:col-span-7">
+                    <div class="malware-window border-2 rounded-none p-8 relative min-h-[440px] flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,23,68,0.01)_1px,transparent_1px)] bg-[size:100%_12px] pointer-events-none"></div>
+                        
+                        <div id="blueprint-svg-container" class="w-full max-w-lg h-80 flex items-center justify-center transition-all duration-500">
+                            <!-- VEIL Blueprint default -->
+                            <svg class="w-full h-full" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="200" cy="150" r="100" stroke="#ff1744" stroke-width="1.5" stroke-opacity="0.3" class="animate-pulse" />
+                                <rect x="80" y="50" width="240" height="200" stroke="rgba(255, 255, 255, 0.05)" stroke-width="2" />
+                                <path d="M80 150 H320 M200 50 V250" stroke="rgba(255, 255, 255, 0.04)" stroke-width="1" />
+                                <circle cx="200" cy="150" r="40" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="4 4" />
+                                <rect x="180" y="130" width="40" height="40" stroke="#ff1744" stroke-width="1.5" />
+                                <circle cx="200" cy="150" r="4" fill="#ff1744" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Radar Diagnostic Telemetry Section -->
+    <section id="telemetry" class="py-24 bg-obsidian-gray/50 border-t border-redstone-red/10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Radar Panel -->
+                <div class="lg:col-span-6 w-full">
+                    <div class="relative">
+                        <div class="malware-window rounded-none border-2 overflow-hidden relative">
+                            <!-- Header Terminal -->
+                            <div class="malware-window-header px-6 py-3 border-b border-redstone-red/20 flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-redstone-red animate-ping"></span>
+                                    <span class="text-sm font-mono uppercase tracking-widest">NODE_TELEMETRY v1.1</span>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-neutral-700"></span>
+                                    <span class="w-2 h-2 rounded-full bg-neutral-700"></span>
+                                    <span class="w-2 h-2 rounded-full bg-redstone-red"></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Radar Canvas Graph -->
+                            <div class="p-8 flex flex-col md:flex-row gap-8 items-center">
+                                <div class="w-40 h-40 flex-shrink-0 relative">
+                                    <canvas id="radar-canvas" class="w-full h-full rounded-full border border-redstone-red/20 bg-black/80"></canvas>
+                                </div>
+                                
+                                <div class="flex-grow font-mono text-xs space-y-4 w-full text-neutral-300">
+                                    <div class="border-b border-redstone-red/10 pb-3">
+                                        <span class="text-neutral-500 block mb-1 uppercase tracking-wider text-[10px]">REAL-TIME CHUNK LOCK</span>
+                                        <span id="radar-status" class="text-redstone-red font-bold tracking-widest uppercase">Sinkronisasi Jaringan...</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-neutral-800 pb-1.5">
+                                        <span class="text-neutral-500">TARGET_IP:</span>
+                                        <span id="visitor-ip" class="text-white font-bold tracking-wide">127.0.0.1</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-neutral-800 pb-1.5">
+                                        <span class="text-neutral-500">LOKASI:</span>
+                                        <span id="visitor-location" class="text-white">Mengidentifikasi...</span>
+                                    </div>
+                                    <div class="flex justify-between border-b border-neutral-800 pb-1.5">
+                                        <span class="text-neutral-500">KOORDINAT:</span>
+                                        <span id="visitor-coords" class="text-white">N/A</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-neutral-500">ISP_CARRIER:</span>
+                                        <span id="visitor-isp" class="text-neutral-400 truncate max-w-[150px]">Menyaring ISP...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Text Deskripsi Sistem -->
+                <div class="lg:col-span-6">
+                    <h2 class="text-4xl font-pixel text-white tracking-widest mb-6">
+                        INTEGRITAS INTEGRASI
+                    </h2>
+                    <p class="text-neutral-400 leading-relaxed mb-8 font-mono text-sm">
+                        Modul kami dioperasikan sepenuhnya secara otonom tanpa memanggil runtime eksternal. Setiap lisensi menyediakan jalur enkripsi unik yang menjamin integritas file tetap aman dari pemindaian audit eksternal.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="malware-window p-5 border-2 rounded-none">
+                            <span class="text-[10px] text-neutral-500 block font-mono tracking-wider uppercase mb-1.5">BYPASS STATUS</span>
+                            <span class="text-2xl font-pixel text-white tracking-widest">100% UNREADABLE</span>
+                        </div>
+                        <div class="malware-window p-5 border-2 rounded-none">
+                            <span class="text-[10px] text-neutral-500 block font-mono tracking-wider uppercase mb-1.5">SYSTEM LATENCY</span>
+                            <span class="text-2xl font-pixel text-redstone-red tracking-widest">&lt; 0.01 MS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-void-black border-t border-redstone-red/10 py-16">
+        <div class="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-redstone-red text-lg"></i>
+                <span class="text-white text-2xl font-bold font-pixel tracking-widest uppercase">
+                    ZETA<span class="text-redstone-red">.cc</span>
+                </span>
+            </div>
+            
+            <div class="text-neutral-600 text-xs text-center md:text-left leading-relaxed max-w-md font-mono">
+                <p>&copy; 2026 ZETA.cc. Hak Cipta Dilindungi.</p>
+                <p class="mt-2 text-[10px] text-neutral-700">Dibuat khusus untuk demonstrasi antarmuka eksklusif, analisis struktural keamanan siber game, dan simulasi penentuan posisi satelit.</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="text-neutral-600 hover:text-white transition-colors" onmouseenter="audioEngine.playHover()"><i class="fa-brands fa-telegram text-xl"></i></a>
+                <a href="https://discord.gg/2zsgmnzs" target="_blank" class="text-neutral-600 hover:text-white transition-colors" onmouseenter="audioEngine.playHover()"><i class="fa-brands fa-discord text-xl"></i></a>
+                <a href="#" class="text-neutral-600 hover:text-white transition-colors" onmouseenter="audioEngine.playHover()"><i class="fa-brands fa-github text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/95 backdrop-blur-md px-4">
+        <div class="malware-window p-8 max-w-md w-full relative shadow-[0_0_30px_rgba(255,23,68,0.4)] transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-neutral-500 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 border-2 border-redstone-red flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-triangle-exclamation text-3xl text-redstone-red animate-flash"></i>
+                </div>
+                <h3 class="text-2xl font-pixel text-white tracking-widest uppercase">INISIASI TRANSAKSI</h3>
+                <p class="text-redstone-red text-[11px] mt-1.5 uppercase tracking-wider font-mono">Secured SSL Connection Tunnel</p>
+            </div>
+            
+            <div class="bg-black/60 border border-redstone-red/20 p-5 font-mono mb-6">
+                <div class="flex justify-between text-sm mb-3">
+                    <span class="text-neutral-500">Module Target:</span>
+                    <span id="modalFile" class="text-white font-bold tracking-wide">...</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-neutral-500">Nilai Aktivasi:</span>
+                    <span id="modalPrice" class="text-redstone-red font-bold animate-pulse">...</span>
+                </div>
+            </div>
+            
+            <div class="space-y-3 font-pixel text-lg">
+                <button onclick="processCheckout()" class="w-full bg-redstone-red text-white py-3 uppercase tracking-wider hover:bg-white hover:text-black transition-all flex justify-center items-center gap-2 shadow-[0_0_15px_rgba(255,23,68,0.3)]">
+                    <i class="fa-brands fa-discord"></i> Transaksi via Discord
+                </button>
+                <button onclick="closeModal()" class="w-full bg-transparent border border-neutral-700 text-neutral-500 py-3 uppercase tracking-wider hover:border-white hover:text-white transition-all">
+                    Batalkan Operasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tactile Sound Design (Glitchy 8-bit Sound Chords)
+        class CorruptedAudioEngine {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            // Low-bit retro warning tick sound
+            playHover() {
+                this.init();
+                if (!this.ctx) return;
+
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(120, this.ctx.currentTime);
+                osc.frequency.setValueAtTime(40, this.ctx.currentTime + 0.03);
+
+                gain.gain.setValueAtTime(0.015, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.05);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.05);
+            }
+
+            // Distorted retro glitch error buzzer
+            playClick() {
+                this.init();
+                if (!this.ctx) return;
+
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, this.ctx.currentTime);
+                osc.frequency.setValueAtTime(150, this.ctx.currentTime + 0.06);
+
+                gain.gain.setValueAtTime(0.03, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.12);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.12);
+            }
+
+            // Chiptune level up chord melody
+            playSuccess() {
+                this.init();
+                if (!this.ctx) return;
+
+                let now = this.ctx.currentTime;
+                this.playTone(300, now, 0.08);
+                this.playTone(450, now + 0.06, 0.08);
+                this.playTone(600, now + 0.12, 0.12);
+                this.playTone(900, now + 0.18, 0.20);
+            }
+
+            playTone(freq, startTime, duration) {
+                let osc = this.ctx.createOscillator();
+                let gain = this.ctx.createGain();
+
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(0.01, startTime);
+                gain.gain.linearRampToValueAtTime(0.0001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+        }
+
+        const audioEngine = new CorruptedAudioEngine();
+
+        const canvas = document.getElementById('redstone-canvas');
+        const ctx = canvas.getContext('2d');
+        let blocks = [];
+        let mouse = { x: null, y: null };
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            blocks = [];
+
+            // Spawn grid blocks
+            const blockCount = Math.floor((canvas.width * canvas.height) / 15000);
+            for (let i = 0; i < blockCount; i++) {
+                blocks.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 8 + 4,
+                    speedY: Math.random() * 0.8 + 0.3,
+                    color: i % 2 === 0 ? 'rgba(255, 23, 68, 0.2)' : 'rgba(122, 31, 162, 0.15)',
+                    rotSpeed: Math.random() * 0.02 - 0.01,
+                    angle: Math.random() * Math.PI
+                });
+            }
+        }
+
+        function drawRedstoneBlocks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            blocks.forEach(b => {
+                b.y += b.speedY;
+                b.angle += b.rotSpeed;
+
+                // Loop back around the viewport
+                if (b.y > canvas.height) {
+                    b.y = -b.size;
+                    b.x = Math.random() * canvas.width;
+                }
+
+                // Interactive repulsion force from pointer coords
+                if (mouse.x !== null) {
+                    const dx = mouse.x - b.x;
+                    const dy = mouse.y - b.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 120) {
+                        const force = (120 - dist) / 120;
+                        b.x -= dx * force * 0.05;
+                    }
+                }
+
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                ctx.rotate(b.angle);
+                ctx.fillStyle = b.color;
+                // Render square pixel chunk box
+                ctx.fillRect(-b.size / 2, -b.size / 2, b.size, b.size);
+                
+                // Add soft neon inner glowing effect for red chunks
+                if (b.color.includes('255')) {
+                    ctx.shadowColor = '#ff1744';
+                    ctx.shadowBlur = 8;
+                }
+                ctx.restore();
+            });
+
+            requestAnimationFrame(drawRedstoneBlocks);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        let radarCanvas, radarCtx;
+        let rotationAngle = 0;
+
+        function initRadar() {
+            radarCanvas = document.getElementById('radar-canvas');
+            radarCtx = radarCanvas.getContext('2d');
+            
+            radarCanvas.width = 160 * 2;
+            radarCanvas.height = 160 * 2;
+            radarCtx.scale(2, 2);
+
+            drawRadarLine();
+            fetchVisitorSpecs();
+        }
+
+        function drawRadarLine() {
+            const width = 160;
+            const height = 160;
+            const cx = width / 2;
+            const cy = height / 2;
+            const r = Math.min(cx, cy) - 5;
+
+            radarCtx.clearRect(0, 0, width, height);
+            rotationAngle += 0.015;
+
+            // Base Grid Circles
+            radarCtx.beginPath();
+            radarCtx.arc(cx, cy, r, 0, Math.PI * 2);
+            radarCtx.strokeStyle = 'rgba(255, 23, 68, 0.15)';
+            radarCtx.stroke();
+
+            radarCtx.beginPath();
+            radarCtx.arc(cx, cy, r / 2, 0, Math.PI * 2);
+            radarCtx.strokeStyle = 'rgba(255, 23, 68, 0.08)';
+            radarCtx.stroke();
+
+            // Intersecting Axes
+            radarCtx.beginPath();
+            radarCtx.moveTo(cx - r, cy);
+            radarCtx.lineTo(cx + r, cy);
+            radarCtx.moveTo(cx, cy - r);
+            radarCtx.lineTo(cx, cy + r);
+            radarCtx.strokeStyle = 'rgba(255, 23, 68, 0.05)';
+            radarCtx.stroke();
+
+            // Rotating scanner laser line
+            const rx = cx + Math.cos(rotationAngle) * r;
+            const ry = cy + Math.sin(rotationAngle) * r;
+
+            radarCtx.beginPath();
+            radarCtx.moveTo(cx, cy);
+            radarCtx.lineTo(rx, ry);
+            radarCtx.strokeStyle = '#ff1744';
+            radarCtx.lineWidth = 1.5;
+            radarCtx.stroke();
+
+            requestAnimationFrame(drawRadarLine);
+        }
+
+        // Real-Time System Geolocation API Tracker
+        async function fetchVisitorSpecs() {
+            const ipEl = document.getElementById('visitor-ip');
+            const locEl = document.getElementById('visitor-location');
+            const coordsEl = document.getElementById('visitor-coords');
+            const ispEl = document.getElementById('visitor-isp');
+            const statusEl = document.getElementById('radar-status');
+
+            try {
+                const res = await fetch('https://ipapi.co/json/');
+                if (!res.ok) throw new Error('API Request error');
+                const data = await res.json();
+
+                ipEl.innerText = data.ip || '127.0.0.1';
+                locEl.innerText = `${data.city}, ${data.country_code}`;
+                coordsEl.innerText = `${data.latitude}, ${data.longitude}`;
+                ispEl.innerText = data.org || 'Local Carrier';
+                
+                statusEl.innerText = 'TARGET COMPROMISED / LOCKED';
+                statusEl.classList.remove('text-yellow-500');
+                statusEl.classList.add('text-redstone-red');
+            } catch (err) {
+                // Realistic static fallback simulation
+                ipEl.innerText = '180.244.137.95';
+                locEl.innerText = 'Jakarta, ID';
+                coordsEl.innerText = '-6.2088, 106.8456';
+                ispEl.innerText = 'PT Telekomunikasi Indonesia';
+                
+                statusEl.innerText = 'LOCAL NETROUTE / INJECTED';
+                statusEl.classList.add('text-redstone-red');
+            }
+        }
+
+        // Blueprint switcher layout mechanism
+        function switchBlueprint(type) {
+            const container = document.getElementById('blueprint-svg-container');
+            const btnVeil = document.getElementById('btn-bp-veil');
+            const btnZero = document.getElementById('btn-bp-zero');
+            
+            audioEngine.playClick();
+
+            if (type === 'veil') {
+                btnVeil.className = "w-full text-left p-4 border border-redstone-red bg-redstone-red/10 transition-all flex items-center justify-between";
+                btnVeil.querySelector('span').className = "font-bold text-white text-sm tracking-wide";
+                btnVeil.querySelector('i').className = "fa-solid fa-chevron-right text-redstone-red text-xs animate-ping";
+
+                btnZero.className = "w-full text-left p-4 border border-neutral-800 bg-transparent transition-all flex items-center justify-between";
+                btnZero.querySelector('span').className = "font-bold text-neutral-500 text-sm tracking-wide";
+                btnZero.querySelector('i').className = "fa-solid fa-chevron-right text-neutral-700 text-xs";
+
+                container.innerHTML = `
+                    <svg class="w-full h-full animate-pulse" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="200" cy="150" r="100" stroke="#ff1744" stroke-width="1.5" stroke-opacity="0.3" />
+                        <rect x="80" y="50" width="240" height="200" stroke="rgba(255, 255, 255, 0.05)" stroke-width="2" />
+                        <path d="M80 150 H320 M200 50 V250" stroke="rgba(255, 255, 255, 0.04)" stroke-width="1" />
+                        <circle cx="200" cy="150" r="40" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="4 4" />
+                        <rect x="180" y="130" width="40" height="40" stroke="#ff1744" stroke-width="1.5" />
+                        <circle cx="200" cy="150" r="4" fill="#ff1744" />
+                    </svg>
+                `;
+            } else {
+                btnZero.className = "w-full text-left p-4 border border-redstone-red bg-redstone-red/10 transition-all flex items-center justify-between";
+                btnZero.querySelector('span').className = "font-bold text-white text-sm tracking-wide";
+                btnZero.querySelector('i').className = "fa-solid fa-chevron-right text-redstone-red text-xs animate-ping";
+
+                btnVeil.className = "w-full text-left p-4 border border-neutral-800 bg-transparent transition-all flex items-center justify-between";
+                btnVeil.querySelector('span').className = "font-bold text-neutral-500 text-sm tracking-wide";
+                btnVeil.querySelector('i').className = "fa-solid fa-chevron-right text-neutral-700 text-xs";
+
+                container.innerHTML = `
+                    <svg class="w-full h-full animate-pulse" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="60" y="40" width="280" height="220" stroke="rgba(255, 255, 255, 0.04)" stroke-width="1.5" />
+                        <path d="M120 150 Q200 80 280 150 Q200 220 120 150 Z" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="200" cy="150" r="40" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="3 3" />
+                        <circle cx="200" cy="150" r="16" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="200" cy="150" r="4" fill="#ff1744" />
+                    </svg>
+                `;
+            }
+        }
+
+        const modal = document.getElementById('purchaseModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalFile = document.getElementById('modalFile');
+        const modalPrice = document.getElementById('modalPrice');
+
+        function openModal(fileName, price) {
+            modalFile.innerText = fileName;
+            modalPrice.innerText = "Rp " + price;
+            
+            audioEngine.playClick();
+            modal.classList.remove('hidden');
+            void modal.offsetWidth; // Force Reflow
+            
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+        }
+
+        function closeModal() {
+            audioEngine.playClick();
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function processCheckout() {
+            audioEngine.playSuccess();
+            modalContent.innerHTML = `
+                <div class="text-center py-8">
+                    <i class="fa-solid fa-sync fa-spin text-4xl text-redstone-red mb-6"></i>
+                    <h3 class="text-xl font-pixel text-white tracking-widest uppercase mb-2">MENGALIHKAN KE JALUR AMAN...</h3>
+                    <p class="text-neutral-500 font-mono text-[10px] tracking-wider mt-2">Membuka koneksi satelit menuju Discord Server...</p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                window.open('https://discord.gg/2zsgmnzs', '_blank');
+                closeModal();
+                setTimeout(() => {
+                    location.reload(); 
+                }, 500);
+            }, 1500);
+        }
+
+        // Initialize elements on load
+        window.onload = function () {
+            initCanvas();
+            drawRedstoneBlocks();
+            initRadar();
+        }
+    </script>
+</body>
+</html>
